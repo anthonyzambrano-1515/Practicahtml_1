@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 2: Menú con Flexbox</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Barra principal usando Flexbox */
+    .navbar {
+      background-color: #0f172a;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between; /* Empuja el logo a la izquierda y el menú a la derecha */
+      align-items: center; /* Centra verticalmente */
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    /* Lista de enlaces también usa Flexbox para ponerse en fila */
+    .menu {
+      list-style: none;
+      display: flex;
+      gap: 25px; /* Separación entre enlaces */
+    }
+
+    .menu a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: color 0.2s;
+    }
+
+    .menu a:hover {
+      color: #38bdf8;
+    }
+
+    .contenido {
+      padding: 40px;
+      text-align: center;
+      color: #334155;
+    }
+
+    /* Diseño Responsivo: Cuando la pantalla mide menos de 600px */
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column; /* Apila logo arriba y menú abajo */
+        gap: 15px;
+      }
+
+      .menu {
+        flex-direction: column; /* Apila los enlaces uno debajo del otro */
+        text-align: center;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo">DevAcademy</a>
+    <nav>
+      <ul class="menu">
+        <li><a href="#">Inicio</a></li>
+        <li><a href="#">Cursos</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="contenido">
+    <h1>Prueba reducir el ancho de tu navegador</h1>
+    <p>Observa cómo el menú cambia de horizontal a vertical automáticamente.</p>
+  </main>
+
+  <!-- 
+    RETO PARA EL ESTUDIANTE:
+    1. Agrega un quinto enlace llamado "Iniciar Sesión" en el HTML.
+    2. Dale a ese enlace específico una clase llamada "btn-login" y estilízalo como un botón con fondo azul (#38bdf8) y texto oscuro.
+  -->
+</body>
+</html>

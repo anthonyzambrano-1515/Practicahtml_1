@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre mí - Anthony Zambrano</title>
+
+    <style>
+        /* Estilos generales */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #334155;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Ejercicio 2: Barra de navegación Flexbox */
+        .navbar {
+            background-color: #0f172a;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .menu a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .menu a:hover,
+        .menu a[aria-current="page"] {
+            color: #38bdf8;
+        }
+
+        /* Reto: botón Iniciar Sesión */
+        .menu .btn-login {
+            display: inline-block;
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .menu .btn-login:hover {
+            background-color: #7dd3fc;
+            color: #0f172a;
+        }
+
+        .contenido {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 35px 20px;
+            flex: 1;
+        }
+
+        h1, h2, h3 {
+            color: #1e293b;
+            line-height: 1.3;
+        }
+
+        .encabezado {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .encabezado p {
+            margin-top: 10px;
+        }
+
+        /* Estilos de los bloques de información */
+        .bloque {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+        }
+
+        .bloque h2 {
+            margin-bottom: 15px;
+        }
+
+        .bloque p {
+            margin-bottom: 10px;
+        }
+
+        .bloque ol, .bloque ul {
+            padding-left: 25px;
+        }
+
+        /* Estilos de la tabla del horario */
+        .tabla-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 740px;
+            text-align: center;
+        }
+
+        caption {
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px;
+        }
+
+        thead th {
+            background-color: #0f172a;
+            color: white;
+        }
+
+        tbody th {
+            background-color: #e2e8f0;
+            white-space: nowrap;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+
+        tbody tr:hover {
+            background-color: #dbeafe;
+        }
+
+        .nota {
+            font-size: 0.9rem;
+            margin-top: 12px;
+            color: #475569;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid #0ea5e9;
+            outline-offset: 3px;
+        }
+
+        /* Diseño responsivo para celulares */
+        @media (max-width: 600px) {
+            .navbar, .menu {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .navbar {
+                padding: 18px;
+            }
+
+            .contenido {
+                padding: 25px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">Anthony Zambrano</a>
+
+        <nav aria-label="Menú principal">
+            <ul class="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="sobre_mi.html" aria-current="page">Sobre mí</a></li>
+                <li><a href="index.html#planes">Planes</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="contacto.html#sesion" class="btn-login">Iniciar Sesión</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main class="contenido">
+
+        <div class="encabezado">
+            <h1>Sobre mí</h1>
+        </div>
+
+        <section class="bloque">
+
+            <h2>Mi presentación personal</h2>
+
+            <p>Mi nombre es Anthony Zambrano, soy ecuatoriano
+               y estudiante universitario.</p>
+
+            <p>Actualmente estudio cuarto semestre de la carrera
+               de Computación en la ESPAM MFL. Me interesa la
+               tecnología, la programación y el desarrollo
+               de aplicaciones informáticas.</p>
+
+            <p>Mi objetivo es adquirir nuevos conocimientos
+               y habilidades que me permitan crecer personal
+               y profesionalmente.</p>
+
+        </section>
+
+        <section class="bloque">
+
+            <h2>Mis asignaturas</h2>
+
+            <ol>
+                <li>Electrónica Básica</li>
+                <li>Desarrollo de Software</li>
+                <li>Base de Datos</li>
+                <li>Inteligencia Artificial</li>
+                <li>Interfaces e Interacción Humano-Computador</li>
+                <li>Inglés M4</li>
+            </ol>
+
+        </section>
+
+        <section class="bloque">
+
+            <h2>Mi horario de clases</h2>
+
+            <div class="tabla-responsive" tabindex="0"
+                 role="region" aria-label="Horario semanal de clases">
+
+                <table>
+
+                    <caption>Horario semanal de clases</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Hora</th>
+                            <th scope="col">Lunes</th>
+                            <th scope="col">Martes</th>
+                            <th scope="col">Miércoles</th>
+                            <th scope="col">Jueves</th>
+                            <th scope="col">Viernes</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <th scope="row">08:00 - 09:00</th>
+                            <td>Electrónica Básica</td>
+                            <td>Desarrollo de Software</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">09:00 - 10:00</th>
+                            <td>Electrónica Básica</td>
+                            <td>Desarrollo de Software</td>
+                            <td>-</td>
+                            <td>Inteligencia Artificial</td>
+                            <td>IHC</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">10:00 - 11:00</th>
+                            <td>Inteligencia Artificial</td>
+                            <td>Base de Datos</td>
+                            <td>Desarrollo de Software</td>
+                            <td>Inteligencia Artificial</td>
+                            <td>IHC</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">11:00 - 12:00</th>
+                            <td>Inteligencia Artificial</td>
+                            <td>Base de Datos</td>
+                            <td>Desarrollo de Software</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">14:00 - 15:00</th>
+                            <td>-</td>
+                            <td>IHC</td>
+                            <td>-</td>
+                            <td>Electrónica Básica</td>
+                            <td>Base de Datos</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">15:00 - 16:00</th>
+                            <td>-</td>
+                            <td>IHC</td>
+                            <td>-</td>
+                            <td>Electrónica Básica</td>
+                            <td>Base de Datos</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">16:00 - 17:00</th>
+                            <td>Inglés M4</td>
+                            <td>Inglés M4</td>
+                            <td>Inglés M4</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">17:00 - 18:00</th>
+                            <td>Inglés M4</td>
+                            <td>Por confirmar</td>
+                            <td>Inglés M4</td>
+                            <td>-</td>
+                            <td>-</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <p class="nota">
+                IHC: Interfaces e Interacción Humano-Computador.
+            </p>
+
+        </section>
+
+        <section class="bloque">
+
+            <h2>Mis objetivos profesionales</h2>
+
+            <ul>
+                <li>Mejorar mis habilidades de programación.</li>
+                <li>Aprender nuevas tecnologías.</li>
+                <li>Desarrollar aplicaciones informáticas.</li>
+                <li>Convertirme en un buen profesional.</li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>2026 - Anthony Zambrano | Computación - ESPAM MFL</p>
+    </footer>
+
+</body>
+</html>

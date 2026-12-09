@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Anthony Zambrano</title>
+
+    <style>
+        /* Estilos generales */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #334155;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Ejercicio 2: Barra de navegación Flexbox */
+        .navbar {
+            background-color: #0f172a;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .menu a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .menu a:hover,
+        .menu a[aria-current="page"] {
+            color: #38bdf8;
+        }
+
+        /* Reto: botón Iniciar Sesión */
+        .menu .btn-login {
+            display: inline-block;
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .menu .btn-login:hover {
+            background-color: #7dd3fc;
+            color: #0f172a;
+        }
+
+        .contenido {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 35px 20px;
+            flex: 1;
+        }
+
+        h1, h2, h3 {
+            color: #1e293b;
+            line-height: 1.3;
+        }
+
+        .encabezado {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .encabezado p {
+            margin-top: 10px;
+        }
+
+        /* Ejercicio 4: Formulario de contacto */
+        .contenedor-form {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto 25px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        .contenedor-form h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #334155;
+            font-size: 0.9rem;
+        }
+
+        input:not([type="checkbox"]), select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            font: inherit;
+            transition: border-color 0.2s;
+        }
+
+        /* Pseudo-clase Focus */
+        input:focus, select:focus, textarea:focus {
+            border-color: #6366f1;
+            outline: 2px solid #6366f1;
+            outline-offset: 1px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* Reto: casilla de términos y condiciones */
+        .terminos {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .terminos input {
+            margin-top: 5px;
+            accent-color: #6366f1;
+            flex-shrink: 0;
+        }
+
+        .terminos label {
+            margin: 0;
+            font-weight: normal;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        button:hover {
+            background-color: #4f46e5;
+        }
+
+        button[type="reset"] {
+            background-color: #475569;
+        }
+
+        button[type="reset"]:hover {
+            background-color: #334155;
+        }
+
+        .aviso {
+            color: #475569;
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+        }
+
+        #sesion {
+            scroll-margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid #0ea5e9;
+            outline-offset: 3px;
+        }
+
+        /* Diseño responsivo para celulares */
+        @media (max-width: 600px) {
+            .navbar, .menu {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .navbar {
+                padding: 18px;
+            }
+
+            .contenido {
+                padding: 25px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <a href="index.html" class="logo">Anthony Zambrano</a>
+
+        <nav aria-label="Menú principal">
+            <ul class="menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="sobre_mi.html">Sobre mí</a></li>
+                <li><a href="index.html#planes">Planes</a></li>
+                <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+                <li><a href="contacto.html#sesion" class="btn-login">Iniciar Sesión</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+    <main class="contenido">
+
+        <div class="encabezado">
+
+            <h1>Contacto</h1>
+
+            <p>Si deseas comunicarte conmigo, completa
+               el siguiente formulario de práctica.</p>
+
+        </div>
+
+        <section class="contenedor-form" id="formulario">
+
+            <h2>Formulario de contacto</h2>
+
+            <p class="aviso" id="aviso-form">
+                Demostración académica: no se envían
+                mensajes reales. Utiliza datos de prueba.
+            </p>
+
+            <form action="#formulario" method="post"
+                  aria-describedby="aviso-form">
+
+                <div class="campo">
+
+                    <label for="nombre">Nombre completo:</label>
+
+                    <input type="text"
+                           id="nombre"
+                           name="nombre"
+                           placeholder="Escribe tu nombre"
+                           required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="correo">Correo electrónico:</label>
+
+                    <input type="email"
+                           id="correo"
+                           name="correo"
+                           placeholder="ejemplo@correo.com"
+                           required>
+
+                </div>
+
+                <!-- Reto: campo de teléfono -->
+                <div class="campo">
+
+                    <label for="telefono">Teléfono:</label>
+
+                    <input type="tel"
+                           id="telefono"
+                           name="telefono"
+                           placeholder="Escribe tu teléfono"
+                           required>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="asunto">Motivo de consulta:</label>
+
+                    <select id="asunto" name="asunto" required>
+
+                        <option value="">Selecciona un motivo</option>
+                        <option value="soporte">Soporte técnico</option>
+                        <option value="cursos">Información de cursos</option>
+                        <option value="otro">Otro asunto</option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="mensaje">Mensaje:</label>
+
+                    <textarea id="mensaje"
+                              name="mensaje"
+                              rows="4"
+                              placeholder="Escribe tu mensaje"
+                              required></textarea>
+
+                </div>
+
+                <!-- Reto: casilla de verificación -->
+                <div class="terminos">
+
+                    <input type="checkbox"
+                           id="terminos"
+                           name="terminos"
+                           required>
+
+                    <label for="terminos">
+                        Acepto los términos y condiciones
+                        de esta demostración académica.
+                    </label>
+
+                </div>
+
+                <button type="submit">Enviar Mensaje</button>
+
+                <button type="reset">Limpiar</button>
+
+            </form>
+
+        </section>
+
+        <section class="contenedor-form" id="sesion">
+
+            <h2>Iniciar Sesión</h2>
+
+            <p class="aviso">
+                Este apartado demuestra el quinto enlace
+                del menú responsivo. El sitio no cuenta
+                con un sistema de usuarios ni autenticación.
+            </p>
+
+            <a href="index.html">Volver al inicio</a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>2026 - Anthony Zambrano | Computación - ESPAM MFL</p>
+    </footer>
+
+</body>
+</html>

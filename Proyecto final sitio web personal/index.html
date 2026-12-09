@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio - Anthony Zambrano</title>
+
+    <style>
+        /* Estilos generales */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #f0f2f5;
+            color: #334155;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Ejercicio 2: Barra de navegación con Flexbox */
+        .navbar {
+            background-color: #0f172a;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #38bdf8;
+            text-decoration: none;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .menu a {
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .menu a:hover,
+        .menu a[aria-current="page"] {
+            color: #38bdf8;
+        }
+
+        /* Reto: botón Iniciar Sesión */
+        .menu .btn-login {
+            display: inline-block;
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 8px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .menu .btn-login:hover {
+            background-color: #7dd3fc;
+            color: #0f172a;
+        }
+
+        .contenido {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 35px 20px;
+            flex: 1;
+        }
+
+        h1, h2, h3 {
+            color: #1e293b;
+            line-height: 1.3;
+        }
+
+        .encabezado {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .encabezado p {
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid #0ea5e9;
+            outline-offset: 3px;
+        }
+
+        /* Diseño responsivo para celulares */
+        @media (max-width: 600px) {
+            .navbar, .menu {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .navbar {
+                padding: 18px;
+            }
+
+            .contenido {
+                padding: 25px 15px;
+            }
+        }
+
+        /* Ejercicio 1: Tarjeta de perfil y Box Model */
+        .tarjeta {
+            background-color: white;
+            width: 320px;
+            max-width: 100%;
+            margin: 0 auto 35px;
+            padding: 30px 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        /* Reto: elevar la tarjeta 5 píxeles */
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Reto: cambio de color principal */
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #0f766e;
+            margin-bottom: 15px;
+        }
+
+        .tarjeta h2 {
+            font-size: 1.5rem;
+        }
+
+        .rol {
+            color: #0f766e;
+            font-weight: bold;
+            margin: 8px 0 15px;
+        }
+
+        .bio {
+            color: #475569;
+            margin-bottom: 25px;
+        }
+
+        .redes a {
+            display: block;
+            background-color: #1f2937;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .redes a:hover {
+            background-color: #0f766e;
+        }
+
+        /* Mis intereses */
+        .intereses {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 35px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+        }
+
+        .intereses ul {
+            padding-left: 25px;
+            margin-top: 12px;
+        }
+
+        /* Ejercicio 3: Cuadrícula de productos CSS Grid */
+        #planes {
+            scroll-margin-top: 20px;
+        }
+
+        .catalogo {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .producto {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .producto h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+
+        .producto p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .precio {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #16a34a;
+            margin-bottom: 15px;
+        }
+
+        /* Reto: borde verde en Plan Profesional */
+        .profesional {
+            border: 2px solid #16a34a;
+        }
+
+        .boton-plan {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #2563eb;
+            color: white;
+            border-radius: 6px;
+            font-weight: bold;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .boton-plan:hover {
+            background-color: #1d4ed8;
+        }
+
+        @media (max-width: 320px) {
+            .catalogo {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Anthony Zambrano</a>
+
+        <nav aria-label="Menú principal">
+            <ul class="menu">
+                <li><a href="index.html" aria-current="page">Inicio</a></li>
+                <li><a href="sobre_mi.html">Sobre mí</a></li>
+                <li><a href="index.html#planes">Planes</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="contacto.html#sesion" class="btn-login">Iniciar Sesión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contenido">
+
+        <div class="encabezado">
+            <h1>Mi sitio web personal</h1>
+            <p>Bienvenidos a mi página web. Mi nombre es Anthony Zambrano.</p>
+        </div>
+
+        <!-- Ejercicio 1: Tarjeta de perfil -->
+        <article class="tarjeta">
+
+            <img src="anthony.jfif"
+                 alt="Fotografía de Anthony Zambrano"
+                 class="avatar">
+
+            <h2>Anthony Zambrano</h2>
+
+            <p class="rol">Estudiante de Computación</p>
+
+            <p class="bio">
+                Soy estudiante de la carrera de Computación
+                en la ESPAM MFL. Me interesa aprender sobre
+                tecnología y desarrollo de software.
+            </p>
+
+            <div class="redes">
+                <a href="sobre_mi.html">Sobre mí</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="https://github.com/Anthony21493/practicahtml_1">GitHub</a>
+            </div>
+
+        </article>
+
+        <section class="intereses">
+
+            <h2>Mis intereses</h2>
+
+            <ul>
+                <li>Desarrollo de software</li>
+                <li>Inteligencia artificial</li>
+                <li>Bases de datos</li>
+                <li>Tecnología e informática</li>
+                <li>Jugar videojuegos</li>
+            </ul>
+
+        </section>
+
+        <!-- Ejercicio 3: Cuadrícula de productos -->
+        <div class="encabezado" id="planes">
+            <h2>Planes de estudio</h2>
+            <p>Catálogo de ejemplo para la práctica de CSS Grid.
+               No se realizan ventas reales.</p>
+        </div>
+
+        <section class="catalogo" aria-label="Planes de estudio de ejemplo">
+
+            <article class="producto">
+
+                <div>
+                    <h3>Plan Básico</h3>
+                    <p>Acceso a los cursos introductorios de
+                       HTML y CSS con ejercicios prácticos.</p>
+                </div>
+
+                <div>
+                    <div class="precio">$19 / mes</div>
+                    <a href="contacto.html#formulario"
+                       class="boton-plan">Elegir Plan</a>
+                </div>
+
+            </article>
+
+            <article class="producto profesional">
+
+                <div>
+                    <h3>Plan Profesional</h3>
+                    <p>Incluye HTML, CSS avanzado,
+                       JavaScript moderno, proyectos reales
+                       y mentorías grupales.</p>
+                </div>
+
+                <div>
+                    <div class="precio">$39 / mes</div>
+                    <a href="contacto.html#formulario"
+                       class="boton-plan">Elegir Plan</a>
+                </div>
+
+            </article>
+
+            <article class="producto">
+
+                <div>
+                    <h3>Plan Empresas</h3>
+                    <p>Capacitación a medida para equipos de
+                       desarrollo con seguimiento personalizado.</p>
+                </div>
+
+                <div>
+                    <div class="precio">$99 / mes</div>
+                    <a href="contacto.html#formulario"
+                       class="boton-plan">Elegir Plan</a>
+                </div>
+
+            </article>
+
+            <!-- Reto: cuarta tarjeta -->
+            <article class="producto">
+
+                <div>
+                    <h3>Plan Estudiante</h3>
+                    <p>Material introductorio y ejercicios
+                       prácticos para estudiantes de Computación.</p>
+                </div>
+
+                <div>
+                    <div class="precio">$9 / mes</div>
+                    <a href="contacto.html#formulario"
+                       class="boton-plan">Elegir Plan</a>
+                </div>
+
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>2026 - Anthony Zambrano | Computación - ESPAM MFL</p>
+    </footer>
+
+</body>
+</html>

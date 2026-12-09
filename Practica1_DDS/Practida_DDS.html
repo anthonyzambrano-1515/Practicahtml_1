@@ -1,0 +1,27 @@
+<Html>
+   <head>
+       <title>Mi primera p&aacute;gina Html</title>
+   </head>
+   <body>
+       Mi primera p&aacute;gina HTML
+   </body>
+   <form onsubmit="return validar()">
+  <input type="text" id="usuario" placeholder="Usuario">
+  <input type="password" id="clave" placeholder="Contraseña">
+  <button type="submit">Entrar</button>
+</form>
+
+<script>
+function validar() {
+  const u = document.getElementById("usuario").value;
+  const c = document.getElementById("clave").value;
+  if (u === "admin" && c === "1234") {
+    alert("Bienvenido");
+  } else {
+    alert("Datos incorrectos");
+  }
+  return false;
+}
+</script>
+
+</Html>

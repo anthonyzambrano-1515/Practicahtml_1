@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 3: Catálogo con CSS Grid</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, sans-serif;
+    }
+
+    body {
+      background-color: #f8fafc;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #1e293b;
+    }
+
+    /* Contenedor Grid mágico: crea columnas responsivas sin media queries */
+    .catalogo {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    /* Usamos Flexbox dentro de cada tarjeta para empujar el botón siempre al fondo */
+    .producto {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .producto h2 {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .producto p {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .precio {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #16a34a;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Nuestros Planes de Estudio</h1>
+
+  <section class="catalogo">
+    <article class="producto">
+      <div>
+        <h2>Plan Básico</h2>
+        <p>Acceso a los cursos introductorios de HTML y CSS con ejercicios prácticos.</p>
+      </div>
+      <div>
+        <div class="precio">$19 / mes</div>
+        <button>Elegir Plan</button>
+      </div>
+    </article>
+
+    <article class="producto">
+      <div>
+        <h2>Plan Profesional</h2>
+        <p>Incluye HTML, CSS avanzado, JavaScript moderno, proyectos reales y mentorías grupales cada semana.</p>
+      </div>
+      <div>
+        <div class="precio">$39 / mes</div>
+        <button>Elegir Plan</button>
+      </div>
+    </article>
+
+    <article class="producto">
+      <div>
+        <h2>Plan Empresas</h2>
+        <p>Capacitación a medida para equipos de desarrollo con seguimiento personalizado.</p>
+      </div>
+      <div>
+        <div class="precio">$99 / mes</div>
+        <button>Elegir Plan</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- 
+    RETO PARA EL ESTUDIANTE:
+    1. Agrega una cuarta tarjeta llamada "Plan Estudiante" con un precio de $9 / mes.
+    2. Añade un borde verde (border: 2px solid #16a34a) únicamente al "Plan Profesional" para destacarlo.
+  -->
+</body>
+</html>
